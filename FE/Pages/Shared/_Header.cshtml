@@ -1,0 +1,44 @@
+@using System.Security.Claims
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var firstName = User.FindFirstValue(ClaimTypes.GivenName) ?? "";
+    var lastName = User.FindFirstValue(ClaimTypes.Surname) ?? "";
+    var username = User.Identity?.Name ?? "";
+    var initial = !string.IsNullOrEmpty(firstName) ? firstName[0].ToString().ToUpperInvariant() : "?";
+}
+
+<header class="header">
+    <a asp-page="@(isAuthenticated ? "/Dashboard" : "/Login")" class="brand">
+        <span class="brand-logo">BM</span>
+        <span class="brand-name">Binus Marketplace</span>
+    </a>
+
+    @if (isAuthenticated)
+    {
+        <div class="header-actions">
+            <div class="menu-wrap">
+                <button type="button" class="icon-btn" aria-label="Notifications" aria-expanded="false" data-menu-toggle="notif-dropdown">
+                    🔔
+                </button>
+                <div class="dropdown dropdown-wide" id="notif-dropdown" hidden>
+                    <p class="dropdown-title">Notifications</p>
+                    <div id="notif-list"><p class="muted">Loading...</p></div>
+                </div>
+            </div>
+            <div class="menu-wrap">
+                <button type="button" class="avatar" aria-label="Account menu" aria-expanded="false" data-menu-toggle="account-dropdown">
+                    @initial
+                </button>
+                <div class="dropdown" id="account-dropdown" hidden>
+                    <p class="dropdown-name">@firstName @lastName</p>
+                    <p class="dropdown-sub">@@@username</p>
+                    <a asp-page="/Profile" class="menu-item">Edit Profile</a>
+                    <a href="/Dashboard#mine" class="menu-item">My Listings</a>
+                    <form method="post" asp-page="/Logout">
+                        <button type="submit" class="menu-item menu-danger">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</header>

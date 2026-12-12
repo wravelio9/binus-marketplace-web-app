@@ -1,0 +1,111 @@
+@page "{id:int}"
+@using FE.Services
+@model FE.Pages.Products.DetailsModel
+@{
+    var p = Model.Product;
+    ViewData["Title"] = p.Name;
+    var mainImage = p.Images.FirstOrDefault()?.Data ?? "/img/placeholder.svg";
+}
+
+<main class="detail-main">
+    @if (p.IsOwner)
+    {
+        <div class="detail-toolbar">
+            <a href="/Dashboard#mine" class="back-link">← Back to My Listings</a>
+            <div class="toolbar-actions">
+                @if (!p.IsSold)
+                {
+                    <form method="post" asp-page-handler="Sold" asp-route-id="@p.Id">
+                        <button type="submit" class="btn btn-outline btn-sm">Mark as Sold</button>
+                    </form>
+                }
+                <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" data-confirm="Hapus produk ini? Tindakan ini tidak bisa dibatalkan.">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete Product</button>
+                </form>
+                <a asp-page="/Products/Edit" asp-route-id="@p.Id" class="btn btn-primary btn-sm">Edit Product</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <a href="/Dashboard#marketplace" class="back-link">← Back to Marketplace</a>
+    }
+
+    <div class="detail-grid">
+        <div class="card gallery" data-gallery>
+            <div class="gallery-main">
+                <img src="@mainImage" alt="@p.Name" data-gallery-main data-fallback />
+            </div>
+            @if (p.Images.Count > 1)
+            {
+                <div class="gallery-thumbs">
+                    @foreach (var img in p.Images)
+                    {
+                        <button type="button" class="thumb @(img == p.Images[0] ? "active" : null)" data-gallery-thumb>
+                            <img src="@img.Data" alt="Photo of @p.Name" data-fallback />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="detail-info">
+            <div class="card detail-card">
+                <h1 class="detail-title">
+                    @p.Name
+                    @if (p.IsSold)
+                    {
+                        <span class="badge-sold badge-inline">SOLD</span>
+                    }
+                </h1>
+                <p class="detail-price">@UiHelpers.Idr(p.Price)</p>
+                <p class="detail-desc">@p.Description</p>
+            </div>
+
+            @if (!p.IsOwner)
+            {
+                <div class="card seller-card">
+                    @if (!string.IsNullOrEmpty(p.Seller.Photo))
+                    {
+                        <img class="avatar avatar-lg" src="@p.Seller.Photo" alt="@p.Seller.Name" data-fallback />
+                    }
+                    else
+                    {
+                        <span class="avatar avatar-lg">@(p.Seller.Name.FirstOrDefault())</span>
+                    }
+                    <div>
+                        <p class="seller-name">@p.Seller.Name</p>
+                        @if (p.Seller.LastActiveAt is { } active)
+                        {
+                            <p class="muted">Active <span data-reltime="@active.ToString("o")"></span></p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <section class="card comments" id="comments">
+        <h2>Comments</h2>
+        <form method="post" asp-page-handler="Comment" asp-route-id="@p.Id" class="comment-form" novalidate data-validate>
+            <div class="field">
+                <textarea asp-for="CommentText" rows="2" maxlength="500"
+                          placeholder="@(p.IsOwner ? "Reply to a comment..." : "Ask a question about this item...")"></textarea>
+                <span asp-validation-for="CommentText" class="field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">@(p.IsOwner ? "Reply" : "Post")</button>
+        </form>
+
+        @if (p.Comments.Count == 0)
+        {
+            <p class="muted">Belum ada komentar.</p>
+        }
+        @foreach (var c in p.Comments)
+        {
+            <div class="comment">
+                <p><strong>@c.UserName@(c.IsSeller ? " (Seller)" : ""):</strong> @c.Text</p>
+                <p class="muted comment-time" data-reltime="@c.CreatedAt.ToString("o")"></p>
+            </div>
+        }
+    </section>
+</main>

@@ -1,0 +1,41 @@
+@page "{id:int}"
+@model FE.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Edit Product";
+    var id = RouteData.Values["id"];
+}
+
+<main class="form-main">
+    <a href="/Dashboard#mine" class="back-link">← Back to My Listings</a>
+
+    <form class="card form-card" method="post" enctype="multipart/form-data" novalidate data-validate>
+        <h1>Edit Product Information</h1>
+
+        <div class="field">
+            <label>Manage Photos (Max @CreateModel.MaxPhotos)</label>
+            <div class="photo-manager" id="photo-manager">
+                @foreach (var img in Model.ExistingImages)
+                {
+                    <div class="photo-item" data-photo-item>
+                        <img src="@img.Data" alt="Product photo" data-fallback />
+                        <input type="hidden" name="KeepImageIds" value="@img.Id" />
+                        <button type="button" class="photo-remove" aria-label="Delete photo" data-photo-remove>×</button>
+                    </div>
+                }
+                <label class="photo-add" for="NewPhotos">+ Add Photo</label>
+            </div>
+            <input type="file" id="NewPhotos" name="NewPhotos" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="visually-hidden"
+                   data-files-min="1" data-files-max="@CreateModel.MaxPhotos" data-files-max-bytes="@CreateModel.MaxPhotoBytes"
+                   data-files-existing="#photo-manager [data-photo-item]" data-preview="#photo-manager" />
+            <small class="muted">Click the X to delete a photo, or click "+ Add Photo" to upload more. Format: JPG, PNG.</small>
+            <span asp-validation-for="NewPhotos" class="field-error"></span>
+        </div>
+
+        <partial name="_ProductFields" for="Input" />
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-busy-text="Saving...">Save Changes</button>
+            <a asp-page="/Products/Details" asp-route-id="@id" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</main>

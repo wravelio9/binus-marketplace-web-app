@@ -1,0 +1,85 @@
+@page
+@model FE.Pages.ProfileModel
+@{
+    ViewData["Title"] = "Edit Profile";
+    var a = Model.Account;
+}
+
+<main class="form-main">
+    <a asp-page="/Dashboard" class="back-link">← Back to Home</a>
+
+    <div class="card form-card">
+        <h1>Edit Profile</h1>
+
+        <form method="post" asp-page-handler="Profile" enctype="multipart/form-data" novalidate data-validate class="form-stack">
+            <div class="profile-photo">
+                @if (!string.IsNullOrEmpty(a.Photo))
+                {
+                    <img class="avatar avatar-xl" src="@a.Photo" alt="Profile photo" id="profile-preview" data-fallback />
+                }
+                else
+                {
+                    <img class="avatar avatar-xl" src="/img/placeholder.svg" alt="Profile photo" id="profile-preview" />
+                }
+                <div class="field">
+                    <label class="btn btn-outline btn-sm" for="profile-photo-input">Change Photo</label>
+                    <input type="file" id="profile-photo-input" name="Profile.Photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="visually-hidden"
+                           data-files-max="1" data-files-max-bytes="@ProfileModel.MaxPhotoBytes" data-preview-img="#profile-preview" />
+                    <small class="muted">Format: JPG, PNG. Max size: 2MB.</small>
+                    <span asp-validation-for="Profile.Photo" class="field-error"></span>
+                </div>
+            </div>
+
+            <h2 class="sub-title">Personal Information</h2>
+            <div class="field">
+                <label for="username">Username <span class="muted">* Cannot be changed</span></label>
+                <input id="username" value="@a.Username" disabled />
+            </div>
+            <div class="row">
+                <div class="field">
+                    <label asp-for="Profile.FirstName">First Name</label>
+                    <input asp-for="Profile.FirstName" />
+                    <span asp-validation-for="Profile.FirstName" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Profile.LastName">Last Name</label>
+                    <input asp-for="Profile.LastName" />
+                    <span asp-validation-for="Profile.LastName" class="field-error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Profile.Phone">Phone Number</label>
+                <input asp-for="Profile.Phone" type="tel" inputmode="numeric" data-digits-only />
+                <span asp-validation-for="Profile.Phone" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Profile.Address">Address</label>
+                <textarea asp-for="Profile.Address" rows="3"></textarea>
+                <span asp-validation-for="Profile.Address" class="field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+        </form>
+
+        <hr />
+
+        <form method="post" asp-page-handler="Password" novalidate data-validate class="form-stack">
+            <h2 class="sub-title">Reset Password</h2>
+            <div class="field">
+                <label asp-for="Password.CurrentPassword">Current Password</label>
+                <input asp-for="Password.CurrentPassword" type="password" placeholder="Enter your current password" autocomplete="current-password" />
+                <span asp-validation-for="Password.CurrentPassword" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Password.NewPassword">New Password</label>
+                <input asp-for="Password.NewPassword" type="password" placeholder="Enter new password" autocomplete="new-password" />
+                <span asp-validation-for="Password.NewPassword" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Password.ConfirmNewPassword">Confirm New Password</label>
+                <input asp-for="Password.ConfirmNewPassword" type="password" placeholder="Re-type new password" autocomplete="new-password" />
+                <span asp-validation-for="Password.ConfirmNewPassword" class="field-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Password</button>
+        </form>
+    </div>
+</main>

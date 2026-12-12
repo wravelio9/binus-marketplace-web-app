@@ -1,0 +1,45 @@
+@using FE.Services
+@model ListingSectionViewModel
+@{
+    var r = Model.Result;
+}
+
+@if (Model.Error is not null)
+{
+    <p class="alert alert-error">@Model.Error</p>
+}
+else if (r.Items.Count == 0)
+{
+    <p class="empty">No items found.</p>
+}
+else
+{
+    <div class="grid">
+        @foreach (var item in r.Items)
+        {
+            <a class="product" asp-page="/Products/Details" asp-route-id="@item.Id" title="@item.Name">
+                <div class="product-img">
+                    <img src="@(item.Image ?? "/img/placeholder.svg")" alt="@item.Name" loading="lazy" data-fallback />
+                    @if (item.IsSold)
+                    {
+                        <span class="badge-sold">SOLD</span>
+                    }
+                </div>
+                <h3 class="ellipsis">@item.Name</h3>
+                <p class="price">@UiHelpers.Idr(item.Price)</p>
+            </a>
+        }
+    </div>
+
+    @if (r.TotalPages > 1)
+    {
+        <nav class="pagination" aria-label="@Model.Title pages">
+            <button type="button" data-page="@(r.Page - 1)" disabled="@(r.Page == 1)">« Prev</button>
+            @for (var p = 1; p <= r.TotalPages; p++)
+            {
+                <button type="button" data-page="@p" class="@(p == r.Page ? "active" : null)">@p</button>
+            }
+            <button type="button" data-page="@(r.Page + 1)" disabled="@(r.Page == r.TotalPages)">Next »</button>
+        </nav>
+    }
+}

@@ -1,0 +1,72 @@
+@page
+@model FE.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<main class="auth-main">
+    <form class="card auth-card auth-card-wide" method="post" novalidate data-validate>
+        <h1 class="card-title">Register Account</h1>
+
+        <div class="field">
+            <label asp-for="Input.Username">Username</label>
+            <input asp-for="Input.Username" autocomplete="username" data-trim />
+            <span asp-validation-for="Input.Username" class="field-error"></span>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label asp-for="Input.FirstName">First Name</label>
+                <input asp-for="Input.FirstName" autocomplete="given-name" />
+                <span asp-validation-for="Input.FirstName" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Input.LastName">Last Name</label>
+                <input asp-for="Input.LastName" autocomplete="family-name" />
+                <span asp-validation-for="Input.LastName" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" type="password" autocomplete="new-password" />
+            <span asp-validation-for="Input.Password" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.ConfirmPassword">Re-type Password</label>
+            <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password" />
+            <span asp-validation-for="Input.ConfirmPassword" class="field-error"></span>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label asp-for="Input.BirthDate">Birth of Date (BOD)</label>
+                <input asp-for="Input.BirthDate" type="date" data-min-age="@RegisterModel.MinAge" />
+                <span asp-validation-for="Input.BirthDate" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Input.Gender">Gender</label>
+                <select asp-for="Input.Gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.Phone">Phone Number</label>
+            <input asp-for="Input.Phone" type="tel" inputmode="numeric" autocomplete="tel" data-digits-only />
+            <span asp-validation-for="Input.Phone" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.Address">Address</label>
+            <textarea asp-for="Input.Address" rows="3"></textarea>
+            <span asp-validation-for="Input.Address" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+        <a asp-page="/Login" class="btn btn-outline">Back to Login</a>
+    </form>
+</main>

@@ -1,0 +1,28 @@
+@page
+@model FE.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<main class="dashboard">
+    @foreach (var s in new[] { Model.MyListingsSection, Model.MarketplaceSection })
+    {
+        <section class="section" id="@s.SectionId" data-listing-section="@s.SectionId">
+            <div class="section-head">
+                <h2>@s.Title</h2>
+                @if (s.ShowCreateButton)
+                {
+                    <a asp-page="/Products/Create" class="btn btn-primary btn-sm">+ Create Listing</a>
+                }
+            </div>
+
+            <form class="search-form" role="search" data-search-form>
+                <input type="search" name="search" class="search" placeholder="@s.SearchPlaceholder" aria-label="@s.SearchPlaceholder" />
+            </form>
+
+            <div data-grid-container>
+                <partial name="_ListingGrid" model="s" />
+            </div>
+        </section>
+    }
+</main>

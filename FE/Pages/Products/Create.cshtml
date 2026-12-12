@@ -1,0 +1,26 @@
+@page
+@model FE.Pages.Products.CreateModel
+@{
+    ViewData["Title"] = "Create Listing";
+}
+
+<main class="form-main">
+    <form class="card form-card" method="post" enctype="multipart/form-data" novalidate data-validate>
+        <div class="form-head">
+            <h1>Create New Listing</h1>
+            <a asp-page="/Dashboard" class="btn btn-outline btn-sm">Cancel</a>
+        </div>
+
+        <div class="field">
+            <label for="Photos">Upload Photos (Min 1, Max @CreateModel.MaxPhotos)</label>
+            <input type="file" id="Photos" name="Photos" multiple accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                   data-files-min="1" data-files-max="@CreateModel.MaxPhotos" data-files-max-bytes="@CreateModel.MaxPhotoBytes" />
+            <small class="muted">Format: JPG, PNG. Max 5MB per foto.</small>
+            <span asp-validation-for="Photos" class="field-error"></span>
+        </div>
+
+        <partial name="_ProductFields" for="Input" />
+
+        <button type="submit" class="btn btn-primary" data-busy-text="Uploading...">Submit Listing</button>
+    </form>
+</main>

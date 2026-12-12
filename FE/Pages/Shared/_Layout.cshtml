@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string title && !string.IsNullOrEmpty(title) ? $"{title} - Binus Marketplace" : "Binus Marketplace")</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="page">
+        <partial name="_Header" />
+        @RenderBody()
+    </div>
+    <div class="toast-stack" id="toast-stack" aria-live="polite"
+         data-toast="@TempData["Toast"]" data-toast-type="@TempData["ToastType"]"></div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

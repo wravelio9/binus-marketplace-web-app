@@ -1,0 +1,20 @@
+@model FE.Pages.Products.ProductInput
+@* Rendered with for="Input" so fields are named Input.X *@
+
+<div class="field">
+    <label asp-for="Name">Item Name</label>
+    <input asp-for="Name" placeholder="e.g. Mechanical Keyboard" />
+    <span asp-validation-for="Name" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Price">Price (IDR)</label>
+    <input asp-for="Price" inputmode="numeric" placeholder="0" />
+    <span asp-validation-for="Price" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Description">Description</label>
+    <textarea asp-for="Description" rows="8" maxlength="2000" placeholder="Describe the item's condition, features, etc."></textarea>
+    <span asp-validation-for="Description" class="field-error"></span>
+</div>

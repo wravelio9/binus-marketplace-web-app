@@ -1,0 +1,27 @@
+@page
+@model FE.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<main class="auth-main">
+    <form class="card auth-card" method="post" novalidate data-validate>
+        <h1 class="card-title">Login to BM</h1>
+
+        <div class="field">
+            <label asp-for="Input.Username">Username</label>
+            <input asp-for="Input.Username" placeholder="Enter username" autocomplete="username" data-trim />
+            <span asp-validation-for="Input.Username" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Input.Password">Password</label>
+            <input asp-for="Input.Password" type="password" placeholder="Enter password" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="field-error"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p class="divider">or</p>
+        <a asp-page="/Register" class="btn btn-outline">Register New Account</a>
+    </form>
+</main>
